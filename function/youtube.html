@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>My App</title>
+</head>
+<body>
+    <h1>Welcome to my page</h1>
+    <button onclick="visitme()">Go to my portfolio</button>
+
+    <script>
+        function visitme(){
+        let answer = confirm("do you want to visit my portfolio?");
+        if(answer == true){
+            window.location.href = "https://www.youtube.com";
+          }  else if (answer == false) {
+              alert("you chose to stay on this page")
+                window.location.href  = "https://www.instagram.com";
+          }
+              
+            }
+        
+        
+    </script>
+    
+</body>
+</html>

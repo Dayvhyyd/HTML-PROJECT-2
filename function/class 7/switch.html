@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Switch App.com</title>
+</head>
+<body>
+    <h1>My switch App</h1>
+    <script>
+
+    let userName = parseInt(prompt('How would you like to pay?\n1.Paypal\n' +
+    '2.Card\n3.Google Pay\n4. Apple Pay\n5. Bank\n Enter the option:'));
+
+    switch(userName){
+        case 1:
+            let userEmail = prompt('Input you Paypal Email');
+            alert('Your Paypal Email is: ' + userEmail);
+            break;
+
+        case 2:
+            let cardNumber = prompt('Enter your Card Number');
+            let expiryDate = prompt('Enter your Expiry Date (MM/YY)');
+            let cvv = prompt('Enter your CVV');
+            alert('Your Card Details are: ' + cardNumber + '\n' + expiryDate + '\n' + cvv);
+            break;
+
+        case 3:
+            let googlePayEmail = prompt('Input your Google Pay Email');
+            alert('Your Google Pay Email is:' + googlePayEmail);
+            break;
+
+        case 4:
+            let applePayEmail = prompt('Input your Apple Pay Email');
+            alert('Your Apple Pay Email is: ' + applePayEmail);
+            break;
+
+        case 5:
+            let bankAccountNumber = prompt('Enter your Bank Account Number');
+            let bankAccountName = prompt('Enter your Bank Account Name');
+            alert('Your Bank Details are: ' + bankAccountNumber + '\n' + bankAccountName+ '\nYour bank account is secured.');
+        default:
+            alert('Invalid option. Please choose a valid option.');
+    }
+</script>
+</body>
+</html>

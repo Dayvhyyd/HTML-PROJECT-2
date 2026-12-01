@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let myExpenses = [2000, 3000, 1500, 3000];
+        let totalExp = 0;
+        let highlife = 0
+
+        for(let i = 0; i < myExpenses.length; i++){
+
+            totalExp = totalExp + myExpenses[i];
+
+            if(myExpenses[i] > 1500){
+                highlife++;
+            }
+            
+        }
+        alert('my total expense is:'  + totalExp);
+            alert('my expense is:' + highlife);
+    </script>
+</body>
+</html>

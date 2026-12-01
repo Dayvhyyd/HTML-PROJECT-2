@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oduyemi David Ayomide is an AI/ML Engineer and LLM Application Developer building machine learning models, RAG systems and AI agents.">
+  <meta name="theme-color" content="#12110f">
+  <title>Oduyemi David Ayomide · AI/ML Engineer &amp; LLM Application Developer Portfolio</title>
+
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --bg: #12110f;
+      --surface: #1b1916;
+      --surface-2: #23201c;
+      --line: #2e2a25;
+      --text: #f2ede4;
+      --muted: #a39b8f;
+      --accent: #e8a33d;
+      --accent-soft: rgba(232, 163, 61, 0.12);
+      --green: #6fcf8f;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.3rem 0 1.5rem; }
+    .label { font-family: var(--mono); color: var(--accent); font-size: 0.85rem; letter-spacing: 0.05em; margin: 0; }
+    .muted { color: var(--muted); }
+
+    .skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--bg); padding: 0.5rem 1rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.9rem 6%;
+      background: rgba(18, 17, 15, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: var(--mono); font-weight: bold; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover, nav a:focus-visible { color: var(--text); }
+
+    .btn {
+      display: inline-block; padding: 0.65rem 1.3rem; border-radius: 999px;
+      background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
+      border: 1px solid var(--accent); cursor: pointer; font: inherit; font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn.ghost:hover { border-color: var(--accent); }
+
+    main section { max-width: 1120px; margin: 0 auto; padding: 5rem 6%; }
+
+    /* ---------- Hero ---------- */
+    #home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; min-height: min(88vh, 760px); }
+    .hero-photo { overflow: hidden; font-size: 0; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: var(--surface-2); }
+    #home h1 { font-family: var(--serif); font-weight: normal; font-size: clamp(2.4rem, 6vw, 4rem); margin: 1rem 0 0.5rem; }
+    .role { font-family: var(--mono); color: var(--accent); margin: 0 0 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Terminal */
+    .terminal { background: #0c0b0a; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .terminal-bar { display: flex; gap: 6px; padding: 0.7rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .terminal-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a352f; }
+    .terminal-bar span:nth-child(1) { background: #e0605a; }
+    .terminal-bar span:nth-child(2) { background: #e8b13d; }
+    .terminal-bar span:nth-child(3) { background: #5fbf6c; }
+    .terminal pre { margin: 0; padding: 1.25rem; font-family: var(--mono); font-size: 0.85rem; line-height: 1.8; white-space: pre-wrap; }
+    .terminal .line { display: block; opacity: 0; animation: appear 0.4s forwards; }
+    .terminal .line:nth-child(2) { animation-delay: 0.6s; }
+    .terminal .line:nth-child(3) { animation-delay: 1.2s; }
+    .terminal .line:nth-child(4) { animation-delay: 1.8s; }
+    .terminal .line:nth-child(5) { animation-delay: 2.4s; }
+    .terminal .line:nth-child(6) { animation-delay: 3.0s; }
+    .terminal .line:nth-child(7) { animation-delay: 3.6s; }
+    .prompt { color: var(--green); }
+    .out { color: var(--muted); }
+    .cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent); vertical-align: middle; animation: blink 1s steps(1) infinite; }
+    @keyframes appear { to { opacity: 1; } }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+    .about-grid figure { margin: 0; }
+    .about-grid figure img { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 4/5; object-fit: cover; background: var(--surface-2); width: 100%; }
+    figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+    .stats { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .stats li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+    .stats strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: normal; color: var(--accent); }
+    .stats span { color: var(--muted); font-size: 0.85rem; }
+    .media-block { margin-top: 3rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+    video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+    audio { width: 100%; margin-top: 0.5rem; }
+
+    /* ---------- Skills ---------- */
+    .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+    .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+    .skill-group h3 { margin: 0 0 1rem; font-size: 1rem; }
+    .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chips li { font-family: var(--mono); font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(232,163,61,0.25); }
+
+    /* ---------- Work / Projects ---------- */
+    .filter-input { position: absolute; opacity: 0; pointer-events: none; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .tabs label { padding: 0.45rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+    .tabs label:hover { color: var(--text); }
+    #f-all:checked ~ .tabs label[for="f-all"],
+    #f-ml:checked ~ .tabs label[for="f-ml"],
+    #f-rag:checked ~ .tabs label[for="f-rag"],
+    #f-agents:checked ~ .tabs label[for="f-agents"],
+    #f-nlp:checked ~ .tabs label[for="f-nlp"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .filter-input:focus-visible ~ .tabs { outline: 2px dashed var(--accent); outline-offset: 6px; }
+    #f-ml:checked ~ .projects article:not([data-cat~="ml"]),
+    #f-rag:checked ~ .projects article:not([data-cat~="rag"]),
+    #f-agents:checked ~ .projects article:not([data-cat~="agents"]),
+    #f-nlp:checked ~ .projects article:not([data-cat~="nlp"]) { display: none; }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .projects article { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s, border-color 0.25s; }
+    .projects article:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .projects img { width: 100%; height: 170px; object-fit: cover; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .card-body { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .card-body h3 { margin: 0; font-size: 1.15rem; }
+    .badge { align-self: flex-start; font-family: var(--mono); font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--green); background: rgba(111,207,143,0.1); border: 1px solid rgba(111,207,143,0.3); }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card-body .result { color: var(--text); }
+    .card-body .result::before { content: "→ "; color: var(--accent); }
+    .card-body .chips { margin-top: auto; padding-top: 0.6rem; }
+    .card-links { display: flex; gap: 1rem; font-size: 0.9rem; }
+
+    /* ---------- Resume ---------- */
+    .timeline { list-style: none; margin: 0 0 3rem; padding: 0 0 0 1.5rem; border-left: 1px solid var(--line); }
+    .timeline > li { position: relative; margin-bottom: 2rem; }
+    .timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.45rem; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+    .timeline h3 { margin: 0; font-size: 1.1rem; }
+    .timeline .meta { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin: 0.2rem 0 0.5rem; }
+    .timeline ul { color: var(--muted); margin: 0; padding-left: 1.1rem; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 3rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    caption { text-align: left; font-weight: 600; padding-bottom: 0.75rem; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    thead th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--surface-2); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .resume-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* What I bring */
+    .bring { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .bring article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+    .bring .icon { font-family: var(--mono); color: var(--accent); font-size: 1.3rem; }
+    .bring h3 { margin: 0.6rem 0 0.4rem; font-size: 1.05rem; }
+    .bring p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.2rem; margin-bottom: 0.6rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin-bottom: 0; }
+
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+    address { font-style: normal; }
+    .contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .contact-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .contact-list span { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-list a { color: var(--text); text-decoration: none; }
+    .contact-list a:hover { color: var(--accent); }
+
+    form fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; background: var(--surface); margin: 0; }
+    legend { font-family: var(--mono); color: var(--accent); padding: 0 0.5rem; font-size: 0.85rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { margin-bottom: 1rem; }
+    .field > label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%; padding: 0.7rem 0.9rem; background: var(--bg); color: var(--text);
+      border: 1px solid var(--line); border-radius: 8px; font: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .choice { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; font-size: 0.92rem; }
+    .choice label { color: var(--text); }
+    .form-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 6%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; color: var(--muted); font-size: 0.9rem; }
+    footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 0; margin: 0; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    footer p { margin: 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      #home, .about-grid, .media-block, .contact-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .row { grid-template-columns: 1fr; }
+      header .btn { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .terminal .line { opacity: 1; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header>
+    <a href="#home" class="logo">david<span>.ai</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn">Hire me</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HOME / HERO ================= -->
+    <section id="home">
+      <div>
+        <img class="hero-photo" src="images/profile.jpg" alt="Portrait of Oduyemi David Ayomide">
+        <h1>Oduyemi David Ayomide</h1>
+        <p class="role">AI/ML Engineer &amp; LLM Application Developer</p>
+        <p class="muted">I build machine learning models and LLM-powered applications: retrieval (RAG), AI agents and chatbots, served through clean, reliable APIs.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Hire me</a>
+          <a href="#work" class="btn ghost">View my work</a>
+        </div>
+        <p class="status">Available for roles &amp; freelance projects</p>
+      </div>
+
+      <figure class="terminal" aria-label="Terminal introduction">
+        <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre><span class="line"><span class="prompt">david@ai:~$</span> whoami</span><span class="line out">AI/ML Engineer &amp; LLM Application Developer</span><span class="line"><span class="prompt">david@ai:~$</span> cat stack.txt</span><span class="line out">python · pytorch · langchain · rag · fastapi</span><span class="line"><span class="prompt">david@ai:~$</span> ./build --idea "your next AI product"</span><span class="line out">✓ data ready  ✓ model trained  ✓ app shipped</span><span class="line"><span class="prompt">david@ai:~$</span> <span class="cursor"></span></span></pre>
+      </figure>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <p class="label">// about</p>
+      <h2>I build the model <em>and</em> the system around it.</h2>
+
+      <div class="about-grid">
+        <div>
+          <p>I'm an AI/ML engineer who enjoys the full journey from raw data to a working product: cleaning datasets, training and evaluating models, and shipping them as applications people actually use.</p>
+          <p>My current focus is LLM application development. I build retrieval-augmented generation (RAG) systems that answer from real documents, AI agents that use tools, and the APIs that connect them to everything else. [Add one sentence about what excites you most in AI.]</p>
+
+          <ul class="stats">
+            <li><strong>[X]+</strong><span>Years building</span></li>
+            <li><strong>[X]</strong><span>AI projects shipped</span></li>
+            <li><strong>[X]</strong><span>Models trained</span></li>
+            <li><strong>[X]</strong><span>Certifications</span></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="images/portrait.jpg" alt="Oduyemi David Ayomide working at a laptop">
+          <figcaption>Based in [City], Nigeria</figcaption>
+        </figure>
+      </div>
+
+      <!-- Skills, grouped by category -->
+      <h3 class="label" style="margin-top:4rem">// skills</h3>
+      <h2>What I work with</h2>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>LLMs &amp; GenAI</h3>
+          <ul class="chips">
+            <li>LangChain</li><li>OpenAI API</li><li>Hugging Face</li><li>Prompt Engineering</li><li>Tool Calling</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <ul class="chips">
+            <li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>Model Evaluation</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Retrieval &amp; Data</h3>
+          <ul class="chips">
+            <li>RAG</li><li>FAISS</li><li>Pinecone</li><li>Pandas</li><li>NumPy</li><li>SQL</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Backend &amp; Interfaces</h3>
+          <ul class="chips">
+            <li>Python</li><li>FastAPI</li><li>Streamlit</li><li>Gradio</li><li>HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>DevOps &amp; Tools</h3>
+          <ul class="chips">
+            <li>Git &amp; GitHub</li><li>Docker</li><li>Jupyter</li><li>Linux</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Video & audio -->
+      <div class="media-block">
+        <figure style="margin:0">
+          <video controls poster="images/video-poster.jpg">
+            <source src="media/intro.mp4" type="video/mp4">
+            <source src="media/intro.webm" type="video/webm">
+            Sorry, your browser does not support embedded video.
+            <a href="media/intro.mp4">Download the video instead</a>.
+          </video>
+          <figcaption>Video: a 60-second walkthrough of me and the AI systems I build.</figcaption>
+        </figure>
+        <div>
+          <h3>Hear it in action</h3>
+          <p class="muted">An audio demo of my voice-enabled AI assistant answering a question.</p>
+          <audio controls>
+            <source src="media/voice-demo.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK / PROJECTS ================= -->
+    <section id="work">
+      <p class="label">// work</p>
+      <h2>Selected projects</h2>
+
+      <!-- Filter tabs (pure CSS, no JavaScript) -->
+      <input class="filter-input" type="radio" name="filter" id="f-all" checked>
+      <input class="filter-input" type="radio" name="filter" id="f-ml">
+      <input class="filter-input" type="radio" name="filter" id="f-rag">
+      <input class="filter-input" type="radio" name="filter" id="f-agents">
+      <input class="filter-input" type="radio" name="filter" id="f-nlp">
+      <div class="tabs" role="group" aria-label="Filter projects">
+        <label for="f-all">All</label>
+        <label for="f-ml">Machine Learning</label>
+        <label for="f-rag">RAG</label>
+        <label for="f-agents">Agents</label>
+        <label for="f-nlp">NLP</label>
+      </div>
+
+      <div class="projects">
+
+        <article data-cat="rag">
+          <img src="images/project-1.jpg" alt="Screenshot of [Project One]">
+          <div class="card-body">
+            <span class="badge">● In Production</span>
+            <h3>[Project One: RAG Document Assistant]</h3>
+            <p>[Problem: what this project solves, in one sentence.]</p>
+            <p class="result">[Result: e.g. "Answers questions from 100+ PDFs in under 3 seconds."]</p>
+            <ul class="chips"><li>LangChain</li><li>OpenAI</li><li>FAISS</li><li>FastAPI</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="agents">
+          <img src="images/project-2.jpg" alt="Screenshot of [Project Two]">
+          <div class="card-body">
+            <span class="badge">● In Production</span>
+            <h3>[Project Two: LLM Agent with Tools]</h3>
+            <p>[Problem: what this project solves, in one sentence.]</p>
+            <p class="result">[Result: e.g. "Automates a 5-step research task end to end."]</p>
+            <ul class="chips"><li>LangChain Agents</li><li>Tool Calling</li><li>Memory</li><li>Streamlit</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="ml">
+          <img src="images/project-3.jpg" alt="Screenshot of [Project Three]">
+          <div class="card-body">
+            <span class="badge">● In Production</span>
+            <h3>[Project Three: Machine Learning Model]</h3>
+            <p>[Problem: what this project solves, in one sentence.]</p>
+            <p class="result">[Result: e.g. "Reached 92% accuracy on the test set."]</p>
+            <ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>Pandas</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="nlp ml">
+          <img src="images/project-4.jpg" alt="Screenshot of [Project Four]">
+          <div class="card-body">
+            <span class="badge">● In Production</span>
+            <h3>[Project Four: NLP / Fine-tuned Model]</h3>
+            <p>[Problem: what this project solves, in one sentence.]</p>
+            <p class="result">[Result: e.g. "Classifies text in English and Pidgin with 88% F1."]</p>
+            <ul class="chips"><li>Hugging Face</li><li>PyTorch</li><li>Gradio</li></ul>
+            <div class="card-links">
+              <a href="https://huggingface.co/[your-username]" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="rag agents">
+          <img src="images/project-5.jpg" alt="Screenshot of [Project Five]">
+          <div class="card-body">
+            <span class="badge">● In Production</span>
+            <h3>[Project Five: AI Chatbot]</h3>
+            <p>[Problem: what this project solves, in one sentence.]</p>
+            <p class="result">[Result: e.g. "Used by 50+ students for course questions."]</p>
+            <ul class="chips"><li>LangChain</li><li>OpenAI</li><li>Whisper</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= RESUME ================= -->
+    <section id="resume">
+      <p class="label">// resume</p>
+      <h2>Experience &amp; education</h2>
+
+      <!-- Experience timeline -->
+      <ol class="timeline" reversed>
+        <li>
+          <h3>[Job Title, e.g. AI/ML Engineer]</h3>
+          <p class="meta">[Company] · [City] · <time datetime="2025">[2025]</time> – Present</p>
+          <ul>
+            <li>[Built X that achieved Y, using Z.]</li>
+            <li>[Another achievement with a number, if possible.]</li>
+          </ul>
+        </li>
+        <li>
+          <h3>[Job Title, e.g. LLM Application Developer (Freelance)]</h3>
+          <p class="meta">[Company / Self-employed] · Remote · <time datetime="2024">[2024]</time> – <time datetime="2025">[2025]</time></p>
+          <ul>
+            <li>[Built X that achieved Y, using Z.]</li>
+            <li>[Another achievement with a number, if possible.]</li>
+          </ul>
+        </li>
+        <li>
+          <h3>[Job Title, e.g. Python Developer / Data Analyst]</h3>
+          <p class="meta">[Company] · [City] · <time datetime="2023">[2023]</time> – <time datetime="2024">[2024]</time></p>
+          <ul>
+            <li>[Built X that achieved Y, using Z.]</li>
+          </ul>
+        </li>
+      </ol>
+
+      <!-- Education & certifications table -->
+      <div class="table-wrap">
+        <table>
+          <caption>Education &amp; certifications</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Qualification</th>
+              <th scope="col">Institution / Issuer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>[2026]</td><td>Full-Stack &amp; AI Development Program</td><td>GOMYCODE</td></tr>
+            <tr><td>[20XX – 20XX]</td><td>[B.Sc. Your Course]</td><td>[Your University]</td></tr>
+            <tr><td>[20XX]</td><td>[Certification, e.g. Machine Learning Specialization]</td><td>[e.g. DeepLearning.AI / Coursera]</td></tr>
+            <tr><td>[20XX]</td><td>[Certification, e.g. Generative AI with LLMs]</td><td>[e.g. DeepLearning.AI / AWS]</td></tr>
+            <tr><td>[20XX]</td><td>[Certification]</td><td>[Issuer]</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- What I bring -->
+      <h3 class="label">// what i bring</h3>
+      <h2>Why work with me</h2>
+      <div class="bring">
+        <article>
+          <span class="icon" aria-hidden="true">{ }</span>
+          <h3>End-to-end ML</h3>
+          <p>From messy data to a trained, evaluated model that runs in a real application.</p>
+        </article>
+        <article>
+          <span class="icon" aria-hidden="true">⌕</span>
+          <h3>Grounded answers</h3>
+          <p>RAG systems that answer from your documents and show where each answer came from.</p>
+        </article>
+        <article>
+          <span class="icon" aria-hidden="true">⚙</span>
+          <h3>Agents that act</h3>
+          <p>LLM agents that use tools, keep memory and finish multi-step tasks.</p>
+        </article>
+        <article>
+          <span class="icon" aria-hidden="true">⇄</span>
+          <h3>Production APIs</h3>
+          <p>Clean FastAPI services that connect AI features to your product.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:3rem">Quick questions</h3>
+      <details>
+        <summary>What kind of AI projects do you take on?</summary>
+        <p>RAG chatbots, AI agents that automate workflows, and custom machine learning models for prediction and classification.</p>
+      </details>
+      <details>
+        <summary>Are you open to full-time roles?</summary>
+        <p>Yes, I'm open to remote and on-site AI/ML and LLM engineering roles, as well as freelance projects.</p>
+      </details>
+
+      <div class="resume-actions" style="margin-top:2rem">
+        <a href="resume.pdf" class="btn" download>Download résumé (PDF)</a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <p class="label">// contact</p>
+      <h2>Let's build something intelligent.</h2>
+
+      <div class="contact-grid">
+        <aside>
+          <p class="muted">Have a role, a project or an AI idea? Send a message and I'll reply within 24 hours.</p>
+          <address>
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:[your-email]@example.com">[your-email]@example.com</a></li>
+              <li><span>Phone</span><a href="tel:+234XXXXXXXXXX">+234 [XXX XXX XXXX]</a></li>
+              <li><span>Location</span>[City], Nigeria</li>
+              <li><span>GitHub</span><a href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">github.com/[your-username]</a></li>
+            </ul>
+          </address>
+        </aside>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>send_message()</legend>
+
+            <div class="row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required minlength="2" maxlength="60">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="company">Company (optional)</label>
+                <input type="text" id="company" name="company" placeholder="Acme Inc.">
+              </div>
+              <div class="field">
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="08012345678" pattern="[0-9+ ]{10,15}">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="subject">What's this about?</label>
+              <select id="subject" name="subject" required>
+                <option value="">-- Choose one --</option>
+                <option value="job">AI/ML job opportunity</option>
+                <option value="llm-app">Build an LLM / chatbot app</option>
+                <option value="ml-model">Custom machine learning model</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <p class="choice" style="margin:0 0 0.35rem;color:var(--muted);font-size:0.85rem">Preferred reply method:</p>
+              <div class="choice">
+                <input type="radio" id="by-email" name="contact_method" value="email" checked>
+                <label for="by-email">Email</label>
+                <input type="radio" id="by-phone" name="contact_method" value="phone">
+                <label for="by-phone">Phone</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your role, project or idea..." required minlength="10" maxlength="1000"></textarea>
+            </div>
+
+            <div class="choice">
+              <input type="checkbox" id="subscribe" name="subscribe" value="yes">
+              <label for="subscribe">Send me updates about new AI projects</label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Send message</button>
+              <button type="reset" class="btn ghost">Clear</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>&copy; <time datetime="2026">2026</time> Oduyemi David Ayomide. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="#home">Back to top ↑</a></li>
+        <li><a href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/[your-username]" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://huggingface.co/[your-username]" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+      </ul>
+    </nav>
+    <p>Built with HTML &amp; CSS.</p>
+  </footer>
+
+</body>
+</html>
